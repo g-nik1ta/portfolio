@@ -77,6 +77,16 @@
                 }
             }
 
+            // поле-ловушка для ботов: убрано за экран, но остаётся в форме
+            .hp_field {
+                position: absolute;
+                left: -10000px;
+                width: 1px;
+                height: 1px;
+                opacity: 0;
+                pointer-events: none;
+            }
+
             .error {
                 margin: 0 auto;
                 font-size: 18px;

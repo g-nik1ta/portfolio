@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Logo from "svg/Logo";
 import "./Header.scss";
 import MyButton from 'components/UI/MyButton/MyButton';
@@ -19,10 +20,16 @@ const Header = () => {
     return (
         <header>
             <div className="inner container_box">
-                <a href='/' className="logo pointer">
+                {/* Link учитывает basename роутера (/portfolio на GitHub Pages),
+                    обычный href='/' уводил на корень g-nik1ta.github.io */}
+                <Link
+                    to="/"
+                    className="logo pointer"
+                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                >
                     <Logo />
                     <span className="title">Portfolio</span>
-                </a>
+                </Link>
 
                 <nav className='hide-if_md_size flex'>
                     <a className='link_item' href="#about">{t("nav.about")}</a>

@@ -50,6 +50,7 @@
         "achievements": "Achievements"
     },
     "projects": {
+        "view_live": "View Live App",
         "head": {
             "title": "Projects",
             "subtitle": "During my time in the IT industry, I have created numerous projects, ranging from simple single-page websites and pet projects to large-scale e-commerce platforms, portals, and other websites."
@@ -80,7 +81,7 @@
             "message": "Message",
             "send": "Send",
             "success_title": "Thank you for your message! I will contact you shortly.",
-            "error": "Application not sent! Try later."
+            "error": "Message not sent! Please try again."
         }
     }
 }

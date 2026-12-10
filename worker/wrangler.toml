@@ -1,0 +1,18 @@
+name = "portfolio-contact"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+# Воркер доступен по адресу https://portfolio-contact.g-nik1ta.workers.dev
+workers_dev = true
+# Отдельные preview-адреса для каждой версии не нужны
+preview_urls = false
+
+[vars]
+# С каких сайтов принимать заявки (через запятую, без слеша в конце)
+ALLOWED_ORIGINS = "https://g-nik1ta.github.io,http://localhost:3000"
+# Часовой пояс для времени в сообщении
+TIMEZONE = "Europe/Kyiv"
+
+# Секреты НЕ пишутся сюда. Их задают командами:
+#   npx wrangler secret put TELEGRAM_BOT_TOKEN
+#   npx wrangler secret put TELEGRAM_CHAT_ID
+# Для локального запуска (npm run dev) — файл .dev.vars (он в .gitignore).

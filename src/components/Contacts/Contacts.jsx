@@ -5,17 +5,23 @@ import MyButton from 'components/UI/MyButton/MyButton';
 import { useTranslation } from 'react-i18next';
 import Loader from 'components/UI/Loader/Loader';
 
+// Адрес Cloudflare Worker'а, который пересылает заявку в Telegram (см. папку worker/).
+// Экранирование и проверка полей теперь тоже там.
+const CONTACT_ENDPOINT = process.env.REACT_APP_CONTACT_ENDPOINT;
+
 const Contacts = () => {
     const { t } = useTranslation();
     const [loader, setLoader] = useState(false);
-    const [error, setError] = useState('');
+    const [error, setError] = useState(false);
     const [formValue, setFormValue] = useState({
         email: '',
         name: '',
-        message: ''
+        message: '',
+        website: '' // поле-ловушка для ботов, человек его не видит
     })
 
     const changeValue = (e, type) => {
+        setError(false);
         setFormValue(prevValue => {
             return {
                 ...prevValue,
@@ -24,41 +30,19 @@ const Contacts = () => {
         })
     }
 
-    const TELEGRAM_BOT_TOKEN = process.env.REACT_APP_TELEGRAM_BOT_TOKEN;
-    const TELEGRAM_CHAT_ID = process.env.REACT_APP_TELEGRAM_CHAT_ID;
-    const API = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`
-
     const submitForm = async (e) => {
         e.preventDefault();
-        const { name, email, message } = formValue
-
-        const currentTime = new Date();
-        const hours = currentTime.getHours().toString().padStart(2, '0'); // Добавляем нуль спереди, если число меньше 10
-        const minutes = currentTime.getMinutes().toString().padStart(2, '0');
-
-        const currentDate = new Date();
-        const day = currentDate.getDate().toString().padStart(2, '0');
-        const month = (currentDate.getMonth() + 1).toString().padStart(2, '0'); // Месяцы начинаются с 0
-        const year = currentDate.getFullYear();
-
-        const formattedTime = `${hours}:${minutes}`;
-        const formattedDate = `${day}.${month}.${year}`;
-
-        const text = `Новая заявка!\n\n<b>Имя:</b> ${name}!\n<b>Email:</b> ${email}\n<b>Сообщение:</b> ${message}\n\n<b>Время отправки:</b> ${formattedTime}\n<b>Дата отправки:</b> ${formattedDate}`;
 
         try {
+            setError(false);
             setLoader(true);
 
-            const response = await fetch(API, {
+            const response = await fetch(CONTACT_ENDPOINT, {
                 method: "POST",
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({
-                    chat_id: TELEGRAM_CHAT_ID,
-                    text,
-                    parse_mode: 'HTML'
-                })
+                body: JSON.stringify(formValue)
             })
 
             if (response.ok) {
@@ -67,13 +51,12 @@ const Contacts = () => {
                 setFormValue({
                     email: '',
                     name: '',
-                    message: ''
+                    message: '',
+                    website: ''
                 });
             } else {
-                const errorText = await response.text();
-                const responseObject = JSON.parse(errorText);
-                // console.log(responseObject.description);
-                throw new Error(responseObject.description);
+                const responseObject = await response.json().catch(() => ({}));
+                throw new Error(responseObject.error || `HTTP ${response.status}`);
             }
 
         } catch (error) {
@@ -117,18 +100,28 @@ const Contacts = () => {
                         rows="3"
                         placeholder={t('contacts.form.message')}
                     />
+                    <input
+                        className='hp_field'
+                        value={formValue.website}
+                        onChange={(e) => { changeValue(e, 'website') }}
+                        name='website'
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                    />
+                    {
+                        error && !loader &&
+                        <span className="error">{t('contacts.form.error')}</span>
+                    }
                     {
                         loader
                             ?
                             <div className='loader_wrapper'> <Loader /></div>
                             :
-                            error
-                                ?
-                                <span className="error">{t('contacts.form.error')}</span>
-                                :
-                                <MyButton rectangle={true} active={true} className="medium">
-                                    {t('contacts.form.send')}
-                                </MyButton>
+                            <MyButton rectangle={true} active={true} className="medium">
+                                {t('contacts.form.send')}
+                            </MyButton>
                     }
                 </form>
             </div>

@@ -9,7 +9,7 @@ import { useTranslationData } from "hooks/useTranslations";
 import USlider from "components/UI/USlider/USlider";
 
 const ModalProject = () => {
-    const { i18n } = useTranslation();
+    const { t, i18n } = useTranslation();
     const dispatch = useDispatch();
     const translationData = useTranslationData();
 
@@ -74,7 +74,7 @@ const ModalProject = () => {
             </p>
             {project.appHref && (
                 <MyButton href={project.appHref} active={true} rectangle={true}>
-                    View Live App
+                    {t("projects.view_live")}
                 </MyButton>
             )}
         </Modal>
