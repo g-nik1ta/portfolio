@@ -17,9 +17,9 @@
         "title": "Hi, I am",
         "subtitle": "I am a",
         "text": [
-            "Full Stack Developer with commercial development experience in Laravel/PHP, Vue, and React. Worked on ERP systems, PWA platforms, and admin panels. Experienced with PostgreSQL, REST API, third-party service integrations, CI/CD, and production support.",
-            "Actively using AI tools in the development workflow for analysis, debugging, refactoring, and implementing complex tasks.",
-            "Comfortable working both independently and as part of a team – from architecture design to deployment."
+            "Full Stack Developer with commercial experience in Laravel/PHP, Vue and React. Worked on ERP systems, PWA platforms and admin panels; now building iGaming products: online casinos, sports betting and payment integrations.",
+            "I own the full cycle - from architecture and backend to frontend, servers, domains and deployment (Docker, Cloudflare, CI/CD).",
+            "In my daily work I use Claude Code and AI agents, backed by code review, automated tests and quality control of the results."
         ],
         "typewriter": [
             "Full Stack Developer",
