@@ -25,7 +25,7 @@ const Education = () => {
                         <div key={item.id} className="experience_item">
                             <div className="info_card">
                                 <div className="head">
-                                    <a href={item.href} target='_blank' className={"logo " + (item.logoBackground ? item.logoBackground : '')}>
+                                    <a href={item.href} target='_blank' rel='noreferrer' className={"logo " + (item.logoBackground ? item.logoBackground : '')}>
                                         {
                                             item.logo
                                                 ?
@@ -36,7 +36,7 @@ const Education = () => {
                                     </a>
                                     <div className='flex column'>
                                         <span className="job_title">{item.translation.title}</span>
-                                        <a href={item.href} target='_blank' className="company_name">
+                                        <a href={item.href} target='_blank' rel='noreferrer' className="company_name">
                                             {item.translation.education_name}
                                         </a>
                                         <span className="date">{item.translation.date}</span>
@@ -54,7 +54,7 @@ const Education = () => {
                                 </div>
                             </div>
                             <div className="logo-date flex">
-                                <a href={item.href} target='_blank' className={"logo_wrapper " + (item.logoBackground ? item.logoBackground : '')}>
+                                <a href={item.href} target='_blank' rel='noreferrer' className={"logo_wrapper " + (item.logoBackground ? item.logoBackground : '')}>
                                     {
                                         item.logo
                                             ?

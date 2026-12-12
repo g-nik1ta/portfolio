@@ -11,7 +11,6 @@ const ChatGPT = () => {
             y="0"
             viewBox="0 0 512 512"
             style={{enableBackground:"new 0 0 512 512"}}
-            class=""
         >
             <g>
                 <path
@@ -19,7 +18,6 @@ const ChatGPT = () => {
                     fill="#ffffff"
                     opacity="1"
                     data-original="#ffffff"
-                    class=""
                 ></path>
             </g>
         </svg>

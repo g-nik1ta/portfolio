@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import "./Project.scss";
 import SectionHead from 'components/SectionHead/SectionHead';
 import SwitchBlock from 'components/UI/SwitchBlock/SwitchBlock';
@@ -9,6 +9,14 @@ import { useTranslation } from 'react-i18next';
 import { useTranslationDataArray } from 'hooks/useTranslations';
 import Pagination from 'components/UI/Pagination/Pagintaion';
 import variables from 'styles/variables.module.scss';
+
+// Сколько карточек на странице в зависимости от ширины окна
+const getPaginationMaxItem = () => {
+    const width = window.innerWidth;
+    if (width <= Number(variables.smSizeMaxWidth)) return 4;
+    if (width <= Number(variables.mdSizeMaxWidth)) return 6;
+    return 9;
+}
 
 const Project = () => {
     const { t, i18n } = useTranslation();
@@ -23,74 +31,51 @@ const Project = () => {
 
     const projectsCommon = useSelector(state => state.ProjectsReducer.projects);
     const projects_translations = useSelector(state => state.ProjectsReducer.projects_translations);
-    const translationProjects = useTranslationDataArray(projectsCommon, projects_translations, i18n.language)
-    const [projects, setProjects] = useState(translationProjects);
-
-    useEffect(() => {
-        setProjects(translationProjects)
-    }, [translationProjects])
-
-
-    const [sortProjects, setSortProjects] = useState(translationProjects);
+    const projects = useTranslationDataArray(projectsCommon, projects_translations, i18n.language)
 
     const [sort, setSort] = useState(-1);
     const sortHandler = (param) => {
         setSort(Number(param));
     }
 
+    // no_scroll на body теперь ставит сам Modal, когда открыт
     const setCurrentProject = (id) => {
         dispatch(setCurrentProjectAction(id));
-        document.querySelector('body').classList.add('no_scroll');
     }
 
+    const sortProjects = useMemo(
+        () => sort === -1 ? projects : projects.filter(item => item.type_id === sort),
+        [sort, projects]
+    );
+
+    // Пересчитываем количество карточек на странице при ресайзе окна
+    const [paginationMaxItem, setPaginationMaxItem] = useState(getPaginationMaxItem);
     useEffect(() => {
-        if (sort === -1) {
-            setSortProjects(projects);
-            return;
-        }
-        setSortProjects(projects.filter(item => item.type_id === sort));
-    }, [sort, projects])
+        const onResize = () => setPaginationMaxItem(getPaginationMaxItem());
+        window.addEventListener('resize', onResize);
+        return () => window.removeEventListener('resize', onResize);
+    }, []);
 
-
-    const paginationMaxItem =
-        window.innerWidth <= Number(variables.mdSizeMaxWidth)
-            ?
-            window.innerWidth <= Number(variables.smSizeMaxWidth)
-                ?
-                4
-                :
-                6
-            :
-            9;
     const [currentPagePagination, setCurrentPagePagintaion] = useState(1);
-    const [isFirstRender, setIsFirstRender] = useState(true);
     const projectsRef = useRef()
-    // useEffect(() => {
-    //     if (isFirstRender) {
-    //         setIsFirstRender(false)
-    //         return
-    //     }
 
-    //     window.scrollTo({
-    //         top: projectsRef.current.offsetTop - 180,
-    //         behavior: "smooth"
-    //     });
-    // }, [currentPagePagination])
-
-    const [sortProjectsPaginate, setSortProjectsPaginate] = useState([]);
-    useEffect(() => {
+    const sortProjectsPaginate = useMemo(() => {
         const startIndex = (currentPagePagination - 1) * paginationMaxItem;
         const endIndex = Math.min(currentPagePagination * paginationMaxItem, sortProjects.length);
-        setSortProjectsPaginate(sortProjects.slice(startIndex, endIndex))
+        return sortProjects.slice(startIndex, endIndex);
+    }, [sortProjects, currentPagePagination, paginationMaxItem]);
 
+    useEffect(() => {
         if (projectsRef.current) {
             projectsRef.current.scrollTop = 0
         }
 
-        if ((paginationMaxItem * currentPagePagination - paginationMaxItem + 1) > sortProjects.length && !!sortProjects.length) {
-            setCurrentPagePagintaion(currentPagePagination - 1);
+        // Текущая страница вышла за пределы (сменился фильтр или размер окна) — на первую
+        const pagesCount = Math.ceil(sortProjects.length / paginationMaxItem);
+        if (!!sortProjects.length && currentPagePagination > pagesCount) {
+            setCurrentPagePagintaion(1);
         }
-    }, [sortProjects, currentPagePagination])
+    }, [sortProjects, currentPagePagination, paginationMaxItem])
 
     return (
         <section className='project_section container_box' id='projects'>

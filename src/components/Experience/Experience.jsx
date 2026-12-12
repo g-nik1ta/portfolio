@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import "./Experience.scss";
 import "styles/components_styles/CardLine.scss";
 import SectionHead from "components/SectionHead/SectionHead";
@@ -36,6 +36,7 @@ const Experience = () => {
                                 <a
                                     href={company.href}
                                     target="_blank"
+                                    rel="noreferrer"
                                     className="logo"
                                 >
                                     {company.logo ? (
@@ -54,6 +55,7 @@ const Experience = () => {
                                     <a
                                         href={company.href}
                                         target="_blank"
+                                        rel="noreferrer"
                                         className="company_name"
                                     >
                                         {company.company_name}
@@ -98,6 +100,7 @@ const Experience = () => {
                             <a
                                 href={company.href}
                                 target="_blank"
+                                rel="noreferrer"
                                 className="logo_wrapper"
                             >
                                 {company.logo ? (

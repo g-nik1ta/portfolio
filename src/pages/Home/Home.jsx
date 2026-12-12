@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './Home.scss';
 import About from "components/About/About";
 import Contacts from "components/Contacts/Contacts";
@@ -12,11 +12,17 @@ import { useTranslation } from "react-i18next";
 
 const Home = () => {
     const { t } = useTranslation();
+    // Модалка «заявка отправлена», открывается из Contacts после успешной отправки
+    const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
 
     return (
         <>
             <ModalProject />
-            <Modal modalName="form-success">
+            <Modal
+                modalName="form-success"
+                isOpen={isSuccessModalOpen}
+                onClose={() => setIsSuccessModalOpen(false)}
+            >
                 <h1 className="modal-title">
                     {t('contacts.form.success_title')}
                 </h1>
@@ -31,7 +37,7 @@ const Home = () => {
                 <div className="polygon-gradient_background">
                     <Project />
                     <Education />
-                    <Contacts />
+                    <Contacts onSuccess={() => setIsSuccessModalOpen(true)} />
                 </div>
             </main>
         </>

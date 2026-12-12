@@ -9,7 +9,7 @@ import Loader from 'components/UI/Loader/Loader';
 // Экранирование и проверка полей теперь тоже там.
 const CONTACT_ENDPOINT = process.env.REACT_APP_CONTACT_ENDPOINT;
 
-const Contacts = () => {
+const Contacts = ({ onSuccess }) => {
     const { t } = useTranslation();
     const [loader, setLoader] = useState(false);
     const [error, setError] = useState(false);
@@ -46,8 +46,8 @@ const Contacts = () => {
             })
 
             if (response.ok) {
-                document.querySelector("body").classList.add("no_scroll");
-                document.querySelector('.modal_wrapper.form-success').classList.remove('hide')
+                // Модалку успеха (и no_scroll на body) показывает Home через state
+                if (onSuccess) onSuccess();
                 setFormValue({
                     email: '',
                     name: '',

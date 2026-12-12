@@ -25,15 +25,11 @@ const TelegramLogo = () => {
         <path
           d="m231.138 293.3 115.691 87.347 58.399-249.287-298.457 117.399 90.817 30.081 165.743-111.176z"
           fill="#ffffff"
-          data-original="#ffffff"
-          class=""
-        ></path>
+          data-original="#ffffff"        ></path>
         <path
           d="m197.588 278.84 24.873 89.504 8.677-75.044 132.193-125.636z"
           fill="#d2d2d7"
-          data-original="#d2d2d7"
-          class=""
-        ></path>
+          data-original="#d2d2d7"        ></path>
         <path
           d="m268.738 321.688-46.277 46.656 8.677-75.044z"
           fill="#b9b9be"

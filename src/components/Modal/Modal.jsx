@@ -1,21 +1,29 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import './Modal.scss';
 import Close from 'svg/Close';
 
-const Modal = ({children, modalName = '', closeHandler}) => {
-    const closeModal = (e) => {
-        if (e.target.classList.contains('modal_wrapper') || e.currentTarget.classList.contains('modal_close')) {
-            if (!!closeHandler) closeHandler()
+// Управляемая модалка: видимость задаётся пропом isOpen, закрытие — через onClose.
+const Modal = ({ children, modalName = '', isOpen = false, onClose }) => {
+    // Пока модалка открыта — блокируем прокрутку body
+    useEffect(() => {
+        if (!isOpen) return;
+        document.body.classList.add('no_scroll');
+        return () => document.body.classList.remove('no_scroll');
+    }, [isOpen]);
 
-            document.querySelector("body").classList.remove("no_scroll");
-            e.currentTarget.closest('.modal_wrapper').classList.add('hide');
-        }
+    const close = () => {
+        if (onClose) onClose();
+    }
+
+    // Клик по затемнённому фону (а не по содержимому) закрывает модалку
+    const onWrapperClick = (e) => {
+        if (e.target === e.currentTarget) close();
     }
 
     return (
-        <div onClick={closeModal} className={'modal_wrapper flex hide ' + (modalName)}>
+        <div onClick={onWrapperClick} className={'modal_wrapper flex ' + (isOpen ? '' : 'hide ') + modalName}>
             <div className="modal">
-                <Close onClick={closeModal} className="modal_close" />
+                <Close onClick={close} className="modal_close" />
                 {children}
             </div>
         </div>

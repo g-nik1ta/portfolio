@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import "./ModalProject.scss";
 import Modal from "../Modal";
 import { useDispatch, useSelector } from "react-redux";
@@ -27,26 +27,18 @@ const ModalProject = () => {
         (state) => state.ProjectsReducer.projects_translations
     );
 
-    const [project, setProject] = useState();
+    // Модалка открыта, пока в store выбран проект (currentProject !== null)
+    const project = translationData(
+        projectsCommon,
+        projects_translations,
+        i18n.language,
+        currentProject
+    );
 
-    useEffect(() => {
-        setProject(
-            translationData(
-                projectsCommon,
-                projects_translations,
-                i18n.language,
-                currentProject
-            )
-        );
-        document
-            .querySelector(".modal_wrapper.modal-project")
-            ?.classList.remove("hide");
-    }, [projectsCommon, projects_translations, i18n.language, currentProject]);
-
-    if (!project?.id) return;
+    if (!project?.id) return null;
 
     return (
-        <Modal modalName="modal-project" closeHandler={closeHandler}>
+        <Modal modalName="modal-project" isOpen={true} onClose={closeHandler}>
             {project?.images?.length > 0 ? (
                 <USlider
                     images={project?.images}

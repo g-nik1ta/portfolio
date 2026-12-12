@@ -50,7 +50,7 @@ main {
     clip-path: polygon(0px 0px, 100% 0px, 100% 100%, 30% calc(100% - 80px), 0px 100%);
     margin-bottom: 100px;
 
-    &:last-of-type:not(.login) {
+    &:last-of-type {
         margin-bottom: 0;
         clip-path: polygon(0px 0px, 100% 0px, 100% 100%, 30% calc(100% - 50px), 0px 100%);
     }
@@ -78,7 +78,7 @@ main {
         margin-bottom: 60px;
         clip-path: polygon(0px 0px, 100% 0px, 100% 100%, 30% calc(100% - 60px), 0px 100%);
 
-        &:last-of-type:not(.login) {
+        &:last-of-type {
             clip-path: polygon(0px 0px, 100% 0px, 100% 100%, 30% calc(100% - 35px), 0px 100%);
         }
     }
@@ -93,7 +93,7 @@ main {
         margin-bottom: 48px;
         clip-path: polygon(0px 0px, 100% 0px, 100% 100%, 30% calc(100% - 40px), 0px 100%);
 
-        &:last-of-type:not(.login) {
+        &:last-of-type {
             clip-path: polygon(0px 0px, 100% 0px, 100% 100%, 30% calc(100% - 25px), 0px 100%);
         }
     }

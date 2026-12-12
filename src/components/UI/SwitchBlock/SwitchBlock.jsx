@@ -1,31 +1,27 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import "./SwitchBlock.scss";
 
+// Группа кнопок-переключателей: активная кнопка хранится в state,
+// а не через ручные addEventListener/classList по DOM.
 const SwitchBlock = ({ children, switchHandler, firstActive = false }) => {
-    const switchBlock = useRef();
-
-    useEffect(() => {
-        const switchBlockBtn = switchBlock.current.children;
-
-        Array.from(switchBlockBtn).forEach((item, index) => {
-            if (firstActive && index === 0) {
-                item.classList.add('active');
-            }
-
-            item.addEventListener("click", (e) => {
-                switchHandler(item.dataset.param);
-
-                Array.from(switchBlockBtn).forEach(element => {
-                    element.classList.remove("active");
-                })
-                item.classList.add("active");
-            })
-        })
-    }, [])
+    const [activeIndex, setActiveIndex] = useState(firstActive ? 0 : -1);
 
     return (
-        <div ref={switchBlock} className='switch_block'>
-            {children}
+        <div className='switch_block'>
+            {
+                React.Children.map(children, (child, index) => {
+                    if (!React.isValidElement(child)) return child;
+
+                    return React.cloneElement(child, {
+                        active: index === activeIndex || !!child.props.active,
+                        onClick: (e) => {
+                            if (child.props.onClick) child.props.onClick(e);
+                            setActiveIndex(index);
+                            if (switchHandler) switchHandler(child.props['data-param']);
+                        }
+                    });
+                })
+            }
         </div>
     )
 }
