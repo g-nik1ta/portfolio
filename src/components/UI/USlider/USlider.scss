@@ -1,5 +1,10 @@
 @import "styles/common_styles/index";
 
+// Картинка в слайдере открывается в полноэкранном просмотре по клику.
+.img_slider img.zoomable {
+    cursor: zoom-in;
+}
+
 .slick-slider {
     width: 100%;
     margin-bottom: 20px;
