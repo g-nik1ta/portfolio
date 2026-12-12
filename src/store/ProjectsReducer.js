@@ -515,8 +515,8 @@ const defaultState = {
         },
         {
             id: 33,
-            appHref: "",
-            // appHref: https://appify.link/ or "https://magic-pwa.com/" or "https://dev-a3f9c1.appify.link/" or "https://dev-a3f9c1.magic-pwa.com/",
+            appHref: "https://appify.link/",
+            // other domains: "https://magic-pwa.com/", "https://dev-a3f9c1.appify.link/", "https://dev-a3f9c1.magic-pwa.com/"
             type_id: 1,
             preview: "appify/1.png",
             images: [
