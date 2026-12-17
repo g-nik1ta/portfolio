@@ -309,12 +309,12 @@ const defaultState = {
             lang: "en",
             date: "October 2026 - Present",
             description:
-                "Working on contract across several iGaming projects: online casinos, sports betting and payment infrastructure. I own the full cycle - from sourcing and integrating payment providers to frontend, backend, servers, domains and deployment. Created a new online casino from scratch while evolving the live LuxSpino platform. AI is a core part of my workflow: Claude Code and teams of sub-agents under my direction, backed by code review, automated tests and a formalized release process.",
+                "Working on contract across several iGaming projects: online casinos, sports betting and payment infrastructure. I own the full cycle - from sourcing and integrating payment providers to frontend, backend, servers, domains and deployment. Created a new online casino from scratch while evolving the existing LuxSpino platform. AI is a core part of my workflow: Claude Code and teams of sub-agents under my direction, backed by code review, automated tests and a formalized release process.",
             achievements: [
                 "Set up an AI-assisted development workflow: Claude Code with parallel sub-agents in separate git worktrees, every task delivered as its own PR with review, tests and a QA checklist.",
                 "Launched payment acceptance from scratch: researched payment systems, negotiated with providers and opened merchant accounts, integrated a provider cascade (cards and crypto) with HMAC-signed webhooks, tested in sandbox and released to production.",
                 "Developed a new online casino from scratch in about a month: an in-house provably fair game engine (7 games), a ledger-based wallet protected against race conditions, KYC with document encryption, GDPR, responsible gambling tools, multilingual support with SEO, an admin panel with roles and analytics, E2E tests and CI/CD with auto-deploy.",
-                "Evolving the live LuxSpino platform (casino and sports betting): added crypto deposits (9 USDT/USDC networks), expanded the sports section and promo mechanics, added new languages; ship regular production releases with backups and rollback plans.",
+                "Evolving the LuxSpino platform already in production (casino and sports betting): added crypto deposits (9 USDT/USDC networks), expanded the sports section and promo mechanics, added new languages; ship regular production releases with backups and rollback plans.",
                 "Manage project infrastructure: servers and SSH deployment, Docker, domains, DNS and SSL in Cloudflare.",
                 "Developed a partner analytics Telegram bot: sign-up, promo codes, stats from the platform database via read-only access, push notifications; deployed with Docker.",
             ],
