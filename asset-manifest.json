@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/portfolio/static/css/main.0f07009e.css",
-    "main.js": "/portfolio/static/js/main.ac28bdaf.js",
+    "main.js": "/portfolio/static/js/main.d00c898c.js",
     "static/media/1.png": "/portfolio/static/media/1.1793ad3741217e1dca87.png",
     "static/media/3.png": "/portfolio/static/media/3.6aeac708232e3bfee685.png",
     "static/media/kyiv-realty.jpg": "/portfolio/static/media/kyiv-realty.9ac1c2467b6ea35a60c2.jpg",
@@ -59,6 +59,6 @@
   },
   "entrypoints": [
     "static/css/main.0f07009e.css",
-    "static/js/main.ac28bdaf.js"
+    "static/js/main.d00c898c.js"
   ]
 }
